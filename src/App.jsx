@@ -1,113 +1,187 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const navItems = ['Platform', 'Capabilities', 'Solutions', 'Industries', 'Ecosystem'];
+const navItems = ['Platform', 'Capabilities', 'Industries', 'Partners', 'Company', 'Contact'];
 
 const proofPoints = [
-  { label: 'Identities Protected', value: '30M+' },
-  { label: 'Secure Transactions / Day', value: '100M+' },
-  { label: 'Deployment Footprint', value: 'Banking · Defense · Enterprise' },
+  { label: 'Cryptographic identities secured', value: '30M+' },
+  { label: 'Protected digital interactions daily', value: '100M+' },
+  { label: 'Operational environments', value: 'Banking · Defense · Enterprise' },
 ];
 
-const trustDomains = [
-  'Identity',
-  'Authentication',
-  'Secure APIs',
-  'Data Protection',
-  'Transactions',
-  'Communications',
-  'Access Control',
+const credibilityStrip = [
+  'Deployed across mission-critical sectors',
+  'Large-scale identity and transaction assurance',
+  'High-throughput trust verification for digital operations',
+  'Enterprise and government-grade integration patterns',
 ];
 
-const capabilities = [
-  'Cryptographic Identity',
-  'Quantum-Safe Authentication',
-  'Passwordless & MFA',
-  'Device Binding & Transaction Signing',
-  'Secure APIs & Payload Protection',
-  'Data Protection & Encryption',
-  'Trust-Based Access Control',
-  'Crypto Agility',
+const trustNodes = ['Identity', 'Authentication', 'APIs', 'Data', 'Transactions', 'Access', 'Communication'];
+
+const problemPoints = [
+  'Identity systems operate separately from API trust controls, creating fractured assurance boundaries.',
+  'Authentication flows are frequently disconnected from transaction verification and non-repudiation.',
+  'Encryption policies are implemented inconsistently across applications, services, and integrations.',
+  'Expanding API attack surfaces outpace point-tool governance and verification coverage.',
+  'Quantum risk is rising while legacy cryptographic stacks remain difficult to modernize safely.',
+  'Operational complexity increases as teams stitch together disconnected controls across environments.',
 ];
 
-const problems = [
-  'Siloed identity and access tools create fragmented trust boundaries.',
-  'Weak API trust chains compromise platform-level assurance.',
-  'Disjointed encryption controls increase operational risk.',
-  'Legacy stacks are not prepared for post-quantum cryptographic transition.',
-  'Point products cannot deliver systemic trust architecture.',
+const capabilityCards = [
+  {
+    title: 'Cryptographic Identity',
+    description: 'Tamper-proof identity for users, devices, APIs, and workloads as the root of digital trust.',
+  },
+  {
+    title: 'Quantum-Safe Authentication',
+    description: 'Passwordless and MFA journeys backed by cryptographic identity and post-quantum readiness.',
+  },
+  {
+    title: 'Secure APIs',
+    description: 'Dynamic request signing, replay protection, and integrity controls for distributed services.',
+  },
+  {
+    title: 'Transaction Integrity',
+    description: 'End-to-end transaction verification with traceable cryptographic evidence.',
+  },
+  {
+    title: 'Secure Communication',
+    description: 'Encrypted application-layer channels to protect data-in-motion across ecosystems.',
+  },
+  {
+    title: 'Access Control',
+    description: 'Zero-trust access decisions grounded in identity context and continuous verification.',
+  },
+  {
+    title: 'Crypto Agility',
+    description: 'Support for evolving cryptographic standards without destabilizing production systems.',
+  },
+  {
+    title: 'Provable Operations',
+    description: 'Auditability, non-repudiation, and verifiable records for high-assurance digital operations.',
+  },
 ];
 
-const solutions = [
+const solutionDomains = [
   'Identity & Authentication',
-  'API & Application Trust',
-  'Data & Transaction Protection',
-  'Communication & Access Assurance',
+  'API Security',
+  'Transaction Security',
+  'Data Protection',
+  'Secure Communications',
+  'Zero-Trust Access',
 ];
 
 const industries = [
-  'Banking & Financial Services',
-  'Defense & Aerospace',
-  'Government',
-  'Critical Infrastructure',
-  'Enterprise Platforms',
+  {
+    name: 'Banking & Financial Services',
+    body: 'Secure digital banking, transaction authentication, and fraud-resistant trust controls for financial ecosystems.',
+  },
+  {
+    name: 'Defense & National Security',
+    body: 'High-assurance communication, access control, and identity trust for sensitive operational environments.',
+  },
+  {
+    name: 'Government & Public Infrastructure',
+    body: 'Trusted digital identity and secure service delivery for citizens, institutions, and critical programs.',
+  },
+  {
+    name: 'Enterprise Platforms',
+    body: 'API trust, application integrity, and secure workforce access across modern digital platforms.',
+  },
 ];
 
 const differentiators = [
-  'Deep cryptography DNA grounded in protocol and infrastructure engineering.',
-  'Platform architecture that unifies trust signals across systems.',
-  'Quantum-safe readiness designed into the trust control plane.',
-  'Built for highly regulated, mission-critical operating environments.',
-  'Composable trust model that scales across digital ecosystems.',
+  'Deep cryptography engineering across identity protocols, trust controls, and infrastructure systems.',
+  'A platform architecture that replaces fragmented point products with a unified cryptographic control plane.',
+  'A quantum-safe roadmap designed for practical migration and long-horizon resilience.',
+  'Proven fit for high-assurance environments where trust, compliance, and continuity are non-negotiable.',
+  'Composable platform design that integrates with enterprise stacks and digital ecosystems.',
+  'Built to embed trust directly into operations—not bolt security onto workflows after the fact.',
 ];
 
-const ecosystem = [
-  'Cloud Platforms',
-  'Enterprise Applications',
-  'System Integrators',
-  'Digital Transformation Ecosystems',
+const partnerGroups = [
+  'System integrators',
+  'Cloud platforms',
+  'Infrastructure partners',
+  'Enterprise application vendors',
+  'Digital transformation consultancies',
 ];
 
 const section = 'mx-auto w-full max-w-7xl px-6 md:px-10';
-const title = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white';
+const sectionTitle = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white';
 
-const fadeIn = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+const fadeInUp = {
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: 'easeOut' } },
 };
 
-function SectionHeading({ overline, heading, body }) {
+function SectionHeading({ eyebrow, title, body }) {
   return (
     <div className="max-w-4xl">
-      {overline ? <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-copper">{overline}</p> : null}
-      <h2 className={title}>{heading}</h2>
-      {body ? <p className="mt-5 text-base md:text-lg text-white/70">{body}</p> : null}
+      {eyebrow ? (
+        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-copper/90">{eyebrow}</p>
+      ) : null}
+      <h2 className={sectionTitle}>{title}</h2>
+      {body ? <p className="mt-5 text-base text-white/70 md:text-lg">{body}</p> : null}
     </div>
   );
 }
 
-function TrustFabricDiagram() {
+function TrustFabricVisualization() {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black/60 p-8 shadow-glow">
+    <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-black/50 p-6 shadow-glow md:p-10">
       <div className="absolute inset-0 bg-radial opacity-60" />
-      <svg viewBox="0 0 960 480" className="relative h-auto w-full">
+      <svg viewBox="0 0 1000 520" className="relative h-auto w-full">
         <defs>
-          <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="trustLine" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#8f5c3e" />
             <stop offset="100%" stopColor="#c77b52" />
           </linearGradient>
+          <filter id="nodeGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
         </defs>
-        <rect x="390" y="190" width="180" height="100" rx="14" fill="rgba(199,123,82,0.12)" stroke="url(#lineGrad)" />
-        <text x="480" y="248" textAnchor="middle" fill="#fff" fontSize="22" fontWeight="600">π-Control</text>
-        {trustDomains.map((domain, index) => {
-          const angle = (Math.PI * 2 * index) / trustDomains.length;
-          const x = 480 + Math.cos(angle) * 300;
-          const y = 240 + Math.sin(angle) * 170;
+
+        <motion.g
+          initial={{ opacity: 0.2 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.8, repeat: Infinity, repeatType: 'reverse' }}
+        >
+          <rect x="390" y="190" width="220" height="120" rx="18" fill="rgba(199,123,82,0.12)" stroke="url(#trustLine)" />
+          <text x="500" y="245" textAnchor="middle" fill="#fff" fontSize="28" fontWeight="600">
+            π-Control
+          </text>
+          <text x="500" y="272" textAnchor="middle" fill="#d1d5db" fontSize="14">
+            Cryptographic Trust Core
+          </text>
+        </motion.g>
+
+        {trustNodes.map((node, index) => {
+          const angle = (Math.PI * 2 * index) / trustNodes.length;
+          const x = 500 + Math.cos(angle) * 330;
+          const y = 250 + Math.sin(angle) * 185;
           return (
-            <g key={domain}>
-              <line x1="480" y1="240" x2={x} y2={y} stroke="url(#lineGrad)" strokeOpacity="0.65" />
-              <circle cx={x} cy={y} r="6" fill="#c77b52" />
-              <text x={x} y={y - 16} textAnchor="middle" fill="#d1d5db" fontSize="14">{domain}</text>
+            <g key={node}>
+              <motion.line
+                x1="500"
+                y1="250"
+                x2={x}
+                y2={y}
+                stroke="url(#trustLine)"
+                strokeOpacity="0.7"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                transition={{ duration: 0.8, delay: index * 0.08 }}
+                viewport={{ once: true }}
+              />
+              <circle cx={x} cy={y} r="7" fill="#c77b52" filter="url(#nodeGlow)" />
+              <text x={x} y={y - 16} textAnchor="middle" fill="#d1d5db" fontSize="14">
+                {node}
+              </text>
             </g>
           );
         })}
@@ -116,82 +190,103 @@ function TrustFabricDiagram() {
   );
 }
 
-export default function App() {
+function App() {
   return (
     <div className="min-h-screen bg-obsidian text-white">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-black/75 backdrop-blur-xl">
         <div className={`${section} flex items-center justify-between py-4`}>
           <div>
-            <p className="text-xs tracking-[0.25em] text-white/65">FORTYTWO LABS</p>
-            <p className="text-sm text-copper">Trust Infrastructure</p>
+            <p className="text-xs tracking-[0.25em] text-white/70">FORTYTWO LABS</p>
+            <p className="text-sm text-copper">Digital Trust Infrastructure</p>
           </div>
-          <nav className="hidden lg:flex items-center gap-8 text-sm text-white/70">
+
+          <nav className="hidden items-center gap-7 text-sm text-white/70 lg:flex">
             {navItems.map((item) => (
               <a key={item} href="#" className="transition hover:text-copper">
                 {item}
               </a>
             ))}
           </nav>
-          <button className="rounded-full border border-copper/50 px-5 py-2 text-sm text-copper transition hover:bg-copper hover:text-black">
-            Talk to Our Team
-          </button>
+
+          <div className="flex items-center gap-3">
+            <button className="hidden rounded-full border border-white/20 px-5 py-2 text-sm font-medium text-white/85 transition hover:border-copper hover:text-copper md:block">
+              Explore π-Control
+            </button>
+            <button className="rounded-full border border-copper/50 px-5 py-2 text-sm font-medium text-copper transition hover:bg-copper hover:text-black">
+              Talk to Us
+            </button>
+          </div>
         </div>
       </header>
 
       <main>
         <section className="relative overflow-hidden border-b border-white/10">
           <div className="absolute inset-0 bg-radial" />
-          <div className={`${section} relative py-24 md:py-32`}>
-            <motion.div initial="hidden" animate="show" variants={fadeIn}>
+          <div className={`${section} relative grid gap-14 py-24 md:py-32 lg:grid-cols-[1.1fr_1fr] lg:items-center`}>
+            <motion.div initial="hidden" animate="show" variants={fadeInUp}>
               <SectionHeading
-                overline="π-Control Platform"
-                heading="Trust Infrastructure for a Post-Quantum World"
-                body="Fortytwo Labs builds π-Control, a quantum-safe composable trust platform powering identity, authentication, encryption, secure APIs, and trusted digital operations."
+                eyebrow="π-Control Platform"
+                title="Trust Infrastructure for a Post-Quantum World"
+                body="Fortytwo Labs builds π-Control, a quantum-safe cryptographic trust platform that unifies identity, authentication, encryption, secure APIs, and trusted digital operations across mission-critical ecosystems."
               />
+              <div className="mt-10 flex flex-wrap gap-4">
+                <button className="rounded-full bg-copper px-7 py-3 text-sm font-semibold text-black transition hover:brightness-110">
+                  Explore π-Control
+                </button>
+                <button className="rounded-full border border-white/25 px-7 py-3 text-sm font-semibold transition hover:border-copper hover:text-copper">
+                  Talk to Us
+                </button>
+              </div>
+
+              <div className="mt-10 grid gap-4 sm:grid-cols-3">
+                {proofPoints.map((point) => (
+                  <div key={point.label} className="rounded-xl border border-white/15 bg-white/[0.04] p-5">
+                    <p className="text-2xl font-semibold text-copper">{point.value}</p>
+                    <p className="mt-1 text-sm text-white/70">{point.label}</p>
+                  </div>
+                ))}
+              </div>
             </motion.div>
 
-            <motion.div className="mt-10 flex flex-wrap gap-4" initial="hidden" animate="show" variants={fadeIn}>
-              <button className="rounded-full bg-copper px-7 py-3 text-sm font-semibold text-black hover:brightness-110">Explore π-Control</button>
-              <button className="rounded-full border border-white/25 px-7 py-3 text-sm font-semibold hover:border-copper hover:text-copper">Talk to Our Team</button>
+            <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
+              <TrustFabricVisualization />
             </motion.div>
-
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
-              {proofPoints.map((point) => (
-                <div key={point.label} className="rounded-xl border border-white/15 bg-white/[0.04] p-5">
-                  <p className="text-2xl font-semibold text-copper">{point.value}</p>
-                  <p className="mt-1 text-sm text-white/70">{point.label}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
         <section className="border-b border-white/10 py-6">
-          <div className={`${section} grid gap-3 text-sm text-slate md:grid-cols-3`}>
-            <p>Cryptographic assurance engineered for large-scale systems</p>
-            <p>Trusted in regulated and mission-critical environments</p>
-            <p>Built for sovereign, enterprise, and defense-grade architectures</p>
+          <div className={`${section} grid gap-3 text-sm text-slate md:grid-cols-2 lg:grid-cols-4`}>
+            {credibilityStrip.map((item) => (
+              <p key={item}>{item}</p>
+            ))}
           </div>
         </section>
 
         <section className="border-b border-white/10 py-20">
           <div className={section}>
             <SectionHeading
-              heading="What is π-Control"
-              body="π-Control is the cryptographic trust layer that embeds identity assurance, API trust, transaction integrity, and communication protection directly into digital infrastructure."
+              eyebrow="Platform Overview"
+              title="What is π-Control?"
+              body="π-Control is cryptographic trust infrastructure. It embeds verifiable trust into identity, APIs, data, communication, and transactions so every digital interaction is treated as untrusted until cryptographically verified."
             />
             <div className="mt-10">
-              <TrustFabricDiagram />
+              <TrustFabricVisualization />
             </div>
           </div>
         </section>
 
         <section className="border-b border-white/10 py-20">
           <div className={section}>
-            <SectionHeading heading="Fragmented Security Cannot Deliver Systemic Trust" />
+            <SectionHeading
+              eyebrow="Systemic Challenge"
+              title="Why Fragmented Security Fails"
+              body="Most organizations still assemble trust from disconnected controls. That model cannot deliver consistent assurance across distributed, high-velocity digital systems."
+            />
             <div className="mt-10 grid gap-4 md:grid-cols-2">
-              {problems.map((problem) => (
-                <div key={problem} className="rounded-xl border border-white/10 bg-graphite/70 p-6 text-white/80">{problem}</div>
+              {problemPoints.map((problem) => (
+                <div key={problem} className="rounded-xl border border-white/10 bg-graphite/70 p-6 text-white/80">
+                  {problem}
+                </div>
               ))}
             </div>
           </div>
@@ -199,11 +294,20 @@ export default function App() {
 
         <section className="border-b border-white/10 py-20">
           <div className={section}>
-            <SectionHeading heading="Platform Capabilities" />
+            <SectionHeading
+              eyebrow="Core Functions"
+              title="Platform Capabilities"
+              body="π-Control consolidates critical trust functions into one composable cryptographic platform for enterprise and public-sector operations."
+            />
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {capabilities.map((capability) => (
-                <motion.div key={capability} whileHover={{ y: -4 }} className="rounded-xl border border-copper/25 bg-black p-5 text-sm text-white/85">
-                  {capability}
+              {capabilityCards.map((capability) => (
+                <motion.div
+                  key={capability.title}
+                  whileHover={{ y: -5 }}
+                  className="rounded-xl border border-copper/30 bg-black p-5"
+                >
+                  <h3 className="text-lg font-medium text-white">{capability.title}</h3>
+                  <p className="mt-3 text-sm text-white/70">{capability.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -212,11 +316,15 @@ export default function App() {
 
         <section className="border-b border-white/10 py-20">
           <div className={section}>
-            <SectionHeading heading="Platform Solutions Powered by π-Control" />
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
-              {solutions.map((solution) => (
-                <div key={solution} className="rounded-xl border border-white/15 bg-white/[0.03] p-6">
-                  <h3 className="text-xl font-medium">{solution}</h3>
+            <SectionHeading
+              eyebrow="Platform-Driven Solutions"
+              title="One Trust Layer, Multiple Security Domains"
+              body="From identity to transactions, π-Control remains the architectural core while solution modules adapt to ecosystem-specific needs."
+            />
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {solutionDomains.map((domain) => (
+                <div key={domain} className="rounded-xl border border-white/15 bg-white/[0.03] p-6">
+                  <h3 className="text-xl font-medium">{domain}</h3>
                 </div>
               ))}
             </div>
@@ -225,32 +333,13 @@ export default function App() {
 
         <section className="border-b border-white/10 py-20">
           <div className={section}>
-            <SectionHeading heading="Industries" />
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {industries.map((industry) => (
-                <div key={industry} className="rounded-xl border border-white/10 p-5 text-sm text-white/80">{industry}</div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="border-b border-white/10 py-20">
-          <div className={section}>
-            <SectionHeading heading="Why Fortytwo Labs" />
+            <SectionHeading eyebrow="Industry Focus" title="Built for High-Assurance Sectors" />
             <div className="mt-8 grid gap-4 md:grid-cols-2">
-              {differentiators.map((item) => (
-                <div key={item} className="rounded-xl border border-copper/25 bg-copper/5 p-6 text-white/85">{item}</div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="border-b border-white/10 py-20">
-          <div className={section}>
-            <SectionHeading heading="Embed Trust Into Digital Ecosystems" />
-            <div className="mt-8 grid gap-4 md:grid-cols-4">
-              {ecosystem.map((item) => (
-                <div key={item} className="rounded-xl border border-white/15 bg-graphite/60 p-5 text-center text-sm">{item}</div>
+              {industries.map((industry) => (
+                <div key={industry.name} className="rounded-xl border border-white/10 bg-graphite/60 p-6">
+                  <h3 className="text-xl font-medium text-copper">{industry.name}</h3>
+                  <p className="mt-3 text-sm text-white/75">{industry.body}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -259,23 +348,103 @@ export default function App() {
         <section className="border-b border-white/10 py-20">
           <div className={section}>
             <SectionHeading
-              heading="Beyond Security. Toward Trust Infrastructure."
-              body="Digital resilience now depends on trust-native architecture. π-Control shifts organizations from fragmented controls to embedded cryptographic assurance spanning identity, access, APIs, data, and transactions."
+              eyebrow="Fortytwo Labs"
+              title="Building the Architecture of Digital Trust"
+              body="Fortytwo Labs is focused on cryptographic trust systems that scale across institutions, infrastructures, and digital economies."
+            />
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              {differentiators.map((item) => (
+                <div key={item} className="rounded-xl border border-copper/25 bg-copper/5 p-6 text-white/85">
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b border-white/10 py-20">
+          <div className={section}>
+            <SectionHeading
+              eyebrow="Partner Ecosystem"
+              title="Embed π-Control Across Strategic Ecosystems"
+              body="Fortytwo Labs collaborates with technology and delivery partners to integrate cryptographic trust as a foundational layer in large-scale digital programs."
+            />
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {partnerGroups.map((item) => (
+                <div key={item} className="rounded-xl border border-white/15 bg-graphite/60 p-5 text-center text-sm text-white/80">
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b border-white/10 py-20">
+          <div className={section}>
+            <SectionHeading
+              eyebrow="Vision"
+              title="Beyond Security. Toward Trust Infrastructure."
+              body="The next era of digital systems requires embedded cryptographic trust, post-quantum readiness, secure machine-to-machine interactions, and composable architectures that continuously verify integrity at scale."
             />
           </div>
         </section>
 
         <section className="py-20">
-          <div className={`${section} rounded-3xl border border-copper/35 bg-gradient-to-r from-copper/10 via-copper/5 to-transparent p-10`}>
-            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Build Your Trust Architecture on π-Control</h2>
+          <div className={`${section} rounded-3xl border border-copper/35 bg-gradient-to-r from-copper/15 via-copper/5 to-transparent p-10`}>
+            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Design Your Trust Stack with π-Control</h2>
+            <p className="mt-4 max-w-3xl text-white/75">
+              Explore the platform, engage our team, or build a strategic partnership to bring verifiable trust into mission-critical digital operations.
+            </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <button className="rounded-full bg-copper px-6 py-3 text-sm font-semibold text-black">Explore π-Control</button>
               <button className="rounded-full border border-white/30 px-6 py-3 text-sm font-semibold">Talk to Our Team</button>
-              <button className="rounded-full border border-copper/50 px-6 py-3 text-sm font-semibold text-copper">Partner with Fortytwo Labs</button>
+              <button className="rounded-full border border-copper/50 px-6 py-3 text-sm font-semibold text-copper">
+                Partner with Fortytwo Labs
+              </button>
             </div>
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-white/10 bg-black/70 py-12">
+        <div className={`${section} grid gap-10 md:grid-cols-[1.2fr_repeat(3,minmax(0,1fr))]`}>
+          <div>
+            <p className="text-xs tracking-[0.25em] text-white/65">FORTYTWO LABS</p>
+            <p className="mt-3 max-w-sm text-sm text-white/70">
+              Fortytwo Labs builds π-Control, a cryptographic digital trust platform for identity, authentication, APIs, data, communication, and transaction integrity.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-semibold text-white">Platform</h3>
+            <ul className="mt-3 space-y-2 text-sm text-white/65">
+              <li>π-Control Overview</li>
+              <li>Capabilities</li>
+              <li>Trust Architecture</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-semibold text-white">Industries</h3>
+            <ul className="mt-3 space-y-2 text-sm text-white/65">
+              <li>Banking & Financial Services</li>
+              <li>Defense & National Security</li>
+              <li>Government</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-semibold text-white">Contact</h3>
+            <ul className="mt-3 space-y-2 text-sm text-white/65">
+              <li>Talk to Us</li>
+              <li>Partner with Us</li>
+              <li>Company</li>
+            </ul>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
+
+export default App;
