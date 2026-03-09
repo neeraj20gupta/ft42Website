@@ -8,9 +8,16 @@
   color-scheme: dark;
 }
 
-body {
+html,
+body,
+#root {
   margin: 0;
+  min-height: 100%;
   background: #070707;
+}
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
 }
 
 * {
